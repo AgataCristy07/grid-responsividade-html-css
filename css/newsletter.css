@@ -1,0 +1,81 @@
+.newsletter {
+    background-color: var(--cor-destaque-secundario);
+    padding: 40px 12.5%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.newsletter__titulo {
+    color: var(--cor-texto-principal);
+    font-family: var(--fonte-titulo);
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 37.2px;
+    margin-bottom: 24px;
+}
+
+.newsletter__texto {
+    color: var(--cor-texto-principal);
+    font-family: var(--fonte-texto);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
+    margin-bottom: 32px;
+}
+
+.newsletter__container {
+    display: inline-grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    width: 60%;
+}
+
+.newsletter__container_input {
+    grid-column: 1;
+    background-color: transparent;
+    border: 2px solid #090129;
+    border-radius: 32px;
+    padding: 16px 24px;
+    width: 100%;
+
+    font-family: var(--fonte-texto);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cor-texto-principal);
+    line-height: 24px;
+}
+
+.newsletter__container_button::placeholder {
+    font-family: var(--fonte-texto);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--cor-texto-principal);
+}
+
+.newsletter__container_botao {
+
+    grid-column: 2;
+    background-color: var(--cor-fundo-botao);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+/* Define a altura da linha do texto, espaçamento vertical do texto.
+Mesmo com uma palavra, isso mantém o texto confortável e alinhado. */
+    border-radius: 32px;
+    border: none;
+    padding: 16px 24px;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .newsletter__container {
+        display: inline;
+    }
+
+    .newsletter__container_input {
+        margin-bottom: 16px;
+    }
+}

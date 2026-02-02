@@ -1,0 +1,124 @@
+.cabecalho {
+    padding: 32px 12.5%;
+    width: 100%;
+}
+.cabecalho__nav_lista {
+    display: grid;
+    grid-template-columns: 1fr auto 50% auto auto auto;
+    gap: 40px;
+/*permite distribuir os elementos em múltiplas colunas com tamanhos diferentes, organizando o layout de forma precisa e alinhada */
+    list-style-type: none;
+/*remove os marcadores padrão (bolinhas, números, etc.) de uma lista.*/
+    align-items: center;
+    width: 100%;
+/*faz o elemento ocupar toda a largura disponível do seu contêiner.*/
+}
+
+.cabecalho__logo{
+    width: 79.61px;
+/*faz o elemento ocupar toda a largura disponível do seu contêiner.*/
+    height: 48px;
+/*define a altura fixa do elemento */
+}
+
+.cabecalho__nav_lista_link {
+    font-size: 20px;
+    line-height: 24px;
+/*define a altura da linha do texto em 24 pixels, controlando o espaçamento vertical entre linhas.*/
+    text-decoration: none;
+    color: var(--color-links);
+    font-family: var(--fonte-texto);
+}
+
+.cabecalho__nav_lista_item-input {
+    position: relative;
+/*permite posicionar elementos dentro do input de forma ajustada (por offsets), sem tirá-lo do fluxo normal da página.
+Offsets são os valores que você usa para mover um elemento posicionado, como:
+top, right, bottom, left.*/
+}
+
+.cabecalho__nav_lista_input {
+    width: 100%;
+/*faz o elemento ocupar toda a largura disponível do seu contêiner.*/
+    height: 100%;
+/*define a altura fixa do elemento */
+    padding: 24px 20px;
+    box-sizing: border-box;
+/*Faz com que a largura e a altura incluam o padding e a borda, evitando que o elemento aumente de tamanho.*/
+    color: var(--color-links);
+    background-color: var(--cor-texto);
+    border-radius: 32px;
+    border: none;
+    font-size: 20px;
+    font-family: var(--fonte-texto);
+    line-height: 24px;
+/*define a altura da linha do texto em 24 pixels, controlando o espaçamento vertical entre linhas.*/
+
+}
+
+.pesquisa-icone {
+    position: absolute;
+/*o elemento não ocupa mais espaço como o resto.Ele passa a ser colado dentro do seu contêiner.
+Ele só funciona com precisão se o pai tiver 
+position: relative; 
+Podem mover dentro do container: com top, right, bottom, left. */
+    right: 17.5px;
+/*aproxima o ícone 17.5px da borda direita do contêiner.*/
+    top: 50%;
+/*alinha a posição vertical do ícone no meio do contêiner. */
+
+    width: 24px; /*lagura */
+    height: 24px; /*altura */
+
+    transform: translateY(-50%);
+/*Quando você faz top: 50%, o navegador coloca o topo do ícone no meio do input.
+Só que o ícone tem altura, então ele ficará um pouco torto (deslocado pra baixo).
+
+Então o translateY(-50%) move o ícone metade da sua própria altura para cima, para ficar centralizado de verdade.*/
+
+    pointer-events: none;
+/*faz o ícone ignorar cliques, deixando o input abaixo interativo normalmente. */
+}
+
+@media screen and (max-width: 768px) {
+    
+    .cabecalho__nav_lista {
+        grid-template-areas: 
+        "logo sobre login perfil carrinho"
+        "input input input input input";
+/*Grid: Define o desenho do layout, dizendo em que posição cada elemento deve ficar no grid 
+1° linha: Cria a primeira linha com 5 áreas, uma para cada elemento.
+2° linha: Define a segunda linha, fazendo o input ocupar as 5 colunas inteiras.*/
+
+        grid-template-columns: 1fr 2fr .5fr .5fr .5fr;
+
+/*Controla o tamanho das 5 colunas, sendo a primeira flexível, a segunda maior, e as outras três mais estreitas.
+O fr representa frações do sistema de grid. Ou seja, queremos que o primeiro ocupe uma fração do sistema (fr), o segundo ocupe duas frações (2fr), e cada um dos outros elementos ocupe meia fração (.5fr) do espaço disponível. */
+    }
+
+    .cabecalho__logo {
+        grid-area: logo;
+        justify-self: center;
+    }
+
+    .cabecalho__nav_lista_item-sobre {
+        grid-area: sobre;
+    }
+
+    .cabecalho__nav_lista_item-login {
+        grid-area: login;
+    }
+
+    .cabecalho__nav_lista_link-perfil {
+        grid-area: perfil;
+    }
+
+    .cabecalho__nav_lista_link-carrinho {
+        grid-area: carrinho;
+    }
+
+     .cabecalho__nav_lista_item-input {
+        grid-area: input;
+    }
+    
+}

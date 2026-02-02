@@ -1,0 +1,92 @@
+.categorias {
+    padding: 80px 12.5%;
+}
+
+.categorias__titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 32px;
+    color: var(--cor-texto-principal);
+    font-weight: 700;
+    text-align: center;
+    line-height: 39px;
+    margin-bottom: 40px;
+}
+
+.categorias__texto {
+    font-family: var(--fonte-texto);
+    font-size: 25px;
+    color: var(--cor-texto-secundario);
+    line-height: 30px;
+    text-align: center;
+    margin-bottom: 40px;
+
+}
+
+.categorias__lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* tamanho das colunas */
+    grid-template-rows: auto auto; /* tamanho das linhas */
+    grid-template-areas: 
+    "roupas roupas decoracao"
+    "canecas acessorios acessorios"; /* nomear áreas específicas do grid */
+    gap: 24px;
+    list-style-type: none;
+}
+
+.categorias__lista_item-roupas {
+    grid-area: roupas;
+}
+
+.categorias__lista_item-decoracao {
+    grid-area: decoracao;
+}
+
+.categorias__lista_item-canecas {
+    grid-area: canecas;
+}
+
+.categorias__lista_item-acessorios {
+    grid-area: acessorios;
+}
+
+.categorias__lista_item_container img {
+    height: 331px; /*altura */
+    width: 100%; /*largura */
+    object-fit: contain;
+/*Controla como a imagem se ajusta dentro do espaço definido pela largura e altura.
+
+O valor contain significa:
+
+➡ A imagem é redimensionada para caber inteira dentro do espaço, sem cortar nada.
+➡ Mantém a proporção original.
+➡ Pode sobrar espaço vazio nas laterais ou em cima/baixo. */
+}
+
+.categorias__lista_item_container {
+    background-color: var(--color-links);
+    text-align: center;
+}
+
+.categorias__lista_item {
+    box-shadow: 0px 4px 24px 0px #7b7b7b26;
+/*0px → deslocamento Horizontal
+
+4px → deslocamento Vertical
+
+24px → Desfoque, sombra suave
+
+0px → Expansão da sombra
+
+#7b7b7b26 → Cor - 26 transparencia */
+
+}
+
+.categorias__lista_item_titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 31px;
+    font-weight: 700;
+    color: var(--cor-texto-principal);
+    padding: 16px 0;
+    line-height: 37.2px;
+    text-align: center;
+}

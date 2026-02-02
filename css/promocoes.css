@@ -1,0 +1,73 @@
+.promocoes {
+    padding: 32px 12.5%;
+}
+
+.promocoes__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 26.67px;
+    list-style-type: none;
+}
+
+.promocoes__titulo {
+    color: var(--cor-texto-principal);
+    font-family: var(--fonte-titulo);
+    font-size: 32px;
+    line-height: 39px;
+    margin-bottom: 32px;
+}
+
+.promocoes__lista_item {
+    box-shadow: 0px 4px 24px 0px #7B7B7B26;
+/*0px → deslocamento Horizontal
+
+4px → deslocamento Vertical
+
+24px → Desfoque, sombra suave
+
+0px → Expansão da sombra
+
+#7b7b7b26 → Cor - 26 transparencia */
+    
+}
+
+.promocoes__lista_item img {
+    width: 100%;
+    object-fit: contain;
+/*Controla como a imagem se ajusta dentro do espaço definido pela largura e altura.
+
+O valor contain significa:
+
+➡ A imagem é redimensionada para caber inteira dentro do espaço, sem cortar nada.
+➡ Mantém a proporção original.
+➡ Pode sobrar espaço vazio nas laterais ou em cima/baixo. */
+}
+
+.promocoes__lista_item_descricao {
+    background-color: var(--cor-texto);
+    color: var(--cor-texto-principal);
+    padding: 16px 24px;
+    
+}
+
+.promocoes__lista_item_descricao h4 {
+    font-family: var(--fonte-titulo);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 30px;
+}
+
+.promocoes__lista_item_descricao p {
+    font-family: var(--fonte-texto);
+    font-size: 31px;
+    font-weight: 600;
+    line-height: 47px;
+    margin-top: 16px;
+}
+
+@media screen and (max-width: 768px) {
+    .promocoes__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+}
